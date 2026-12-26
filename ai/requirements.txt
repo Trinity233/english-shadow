@@ -1,0 +1,15 @@
+# English Shadow AI sidecar 运行时依赖（Windows 10/11 x64，Python 3.13 实测）
+# 安装命令（国内镜像）：
+#   python -m venv ai\venv
+#   ai\venv\Scripts\python.exe -m pip install -r ai\requirements.txt -i https://mirrors.aliyun.com/pypi/simple/
+#
+# 注意：onnxruntime 与 onnxruntime-directml 共用同一个 onnxruntime 包目录，禁止同时安装！
+# 本文件只使用 onnxruntime-directml（它同时内置 DmlExecutionProvider 与 CPUExecutionProvider）。
+# 若误装了 CPU 版 onnxruntime，请先执行：pip uninstall -y onnxruntime，再强制重装本文件中的版本。
+
+faster-whisper==1.2.1
+ctranslate2==4.9.4
+av>=11,<17
+onnxruntime-directml==1.24.4
+numpy>=1.26,<3
+huggingface-hub>=0.24

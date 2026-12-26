@@ -1,0 +1,264 @@
+/* MKV 内嵌/外挂字幕管理弹窗与右侧原生字幕状态条：全部引用主题 CSS 变量。 */
+
+.es-mkv-modal {
+  width: min(880px, 92vw);
+  max-height: 88vh;
+  min-width: min(560px, 92vw);
+}
+
+.es-mkv-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.es-mkv-head-left h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.es-mkv-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 18px;
+  background: var(--es-color-secondary-background);
+  color: var(--es-color-secondary-text);
+  border: 1px solid var(--es-color-border);
+  white-space: nowrap;
+}
+
+.es-mkv-badge.is-accent {
+  background: var(--es-color-accent);
+  border-color: var(--es-color-accent);
+  color: #ffffff;
+}
+
+.es-mkv-badge.is-warn {
+  color: var(--es-color-warning);
+  border-color: var(--es-color-warning);
+  background: var(--es-color-secondary-background);
+}
+
+.es-mkv-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.es-mkv-overview {
+  border: 1px solid var(--es-color-border);
+  border-radius: var(--es-radius);
+  background: var(--es-color-secondary-background);
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--es-color-primary-text);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.es-mkv-overview-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.es-mkv-muted {
+  color: var(--es-color-secondary-text);
+  font-size: 11px;
+}
+
+.es-mkv-audio-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.es-mkv-attachments summary {
+  cursor: pointer;
+  color: var(--es-color-secondary-text);
+  font-size: 12px;
+}
+
+.es-mkv-attachments ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 11px;
+  color: var(--es-color-secondary-text);
+}
+
+.es-mkv-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.es-mkv-section-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: var(--es-font-weight-strong);
+  color: var(--es-color-primary-text);
+}
+
+.es-mkv-toolbar,
+.es-mkv-batch-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.es-mkv-auto-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--es-color-primary-text);
+  cursor: pointer;
+}
+
+.es-mkv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.es-mkv-row {
+  border: 1px solid var(--es-color-border);
+  border-radius: var(--es-radius-small);
+  padding: 8px 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--es-panel-bg);
+}
+
+.es-mkv-row.is-imported {
+  border-color: var(--es-color-accent);
+}
+
+.es-mkv-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.es-mkv-row-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--es-color-primary-text);
+}
+
+.es-mkv-row-meta {
+  font-size: 11px;
+  color: var(--es-color-secondary-text);
+  font-family: var(--es-font-mono);
+  word-break: break-all;
+}
+
+.es-mkv-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+  max-width: 330px;
+  flex: 0 0 auto;
+}
+
+.es-mkv-empty {
+  padding: 14px 12px;
+  border: 1px dashed var(--es-color-border);
+  border-radius: var(--es-radius-small);
+  color: var(--es-color-secondary-text);
+  font-size: 12px;
+  text-align: center;
+}
+
+.es-mkv-external-dir-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.es-mkv-external-dir-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.es-mkv-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.es-mkv-notice {
+  font-size: 12px;
+  color: var(--es-color-success);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.es-mkv-error {
+  font-size: 12px;
+  color: var(--es-color-error);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.es-mkv-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--es-color-border);
+}
+
+.es-mkv-busy-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--es-color-secondary-text);
+  white-space: nowrap;
+}
+
+/* 右侧面板原生字幕状态条与轨道删除区（不影响 20px 字幕正文规则） */
+.es-mkv-native-sub-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 8px;
+  padding: 5px 9px;
+  border: 1px solid var(--es-color-accent);
+  border-radius: var(--es-radius-small);
+  background: var(--es-color-secondary-background);
+  color: var(--es-color-primary-text);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.es-mkv-delete-confirm-text {
+  font-size: 11.5px;
+  color: var(--es-color-error);
+  flex: 1 1 100%;
+}
+
+.es-mkv-track-delete-row {
+  flex-wrap: wrap;
+}

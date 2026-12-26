@@ -1,0 +1,74 @@
+==============================================================================
+English Shadow 随附 libmpv-2.dll —— 许可证、对应源码与替换说明
+==============================================================================
+
+1. 组件与精确版本
+-----------------
+- 文件：`libmpv-2.dll`（Windows x64，与 `EnglishShadow.exe` 同级分发）
+- 上游项目：mpv（https://mpv.io / https://github.com/mpv-player/mpv）
+- 上游 Release 标签：`v0.42.0`
+- 上游 tag 提交：`b0841e8c` 系列（以官方 release tag `v0.42.0` 指向提交为准）
+- 官方发布资产：`libmpv-v0.42.0-x86_64-w64-mingw32-lgpl.zip`
+- 资产下载页面：`https://github.com/mpv-player/mpv/releases/tag/v0.42.0`
+- 资产固定 URL：`https://github.com/mpv-player/mpv/releases/download/v0.42.0/libmpv-v0.42.0-x86_64-w64-mingw32-lgpl.zip`
+- 发布资产 ZIP SHA-256：`8e5f77430efc53ef175804ba6618527e3af0448a0dcabf04d3cc72659d1a6fce`
+  （已通过与 GitHub REST API 官方资产 `digest: sha256:...` 比对核验一致）
+- 解包出的 `libmpv-2.dll`：125,790,720 字节（119.95 MiB）
+- `libmpv-2.dll` SHA-256：`94fb87247732c59915cd59808bc582e843a71c22214b7b6c1e5563aa8149cef4`
+
+2. 构建配置（官方 LGPL CI 构建，非 GPL 构建）
+------------------------------------------
+- 使用 mpv 官方 `.github/workflows` release 流程中的 `win64-lgpl` 构建（构建脚本
+  `ci/build-mingw64-full.sh`），显式配置 `-Dgpl=false -Dd3d11=enabled -Damf=enabled`
+  及 `-Dprefer_static=true -Ddefault_library=shared`。
+- 未使用 `--enable-gpl`、`--enable-nonfree`，且禁用 `libx264`/`libx265`/`libxvid`/
+  `libfdk-aac`/`libdvdread`/`libdvdnav` 等 GPL/非自由组件。
+- 内嵌静态 FFmpeg 版本：`git-2026-11-04-baa68e6`，配置含 `--enable-version3`
+  （把 LGPL-2.1+ 组件升级为 LGPL-3.0+）。
+
+3. 许可证声明
+-------------
+- mpv 项目自身源代码许可证：`LGPL-2.1-or-later`（本次构建 `-Dgpl=false`）。
+- 内嵌静态 FFmpeg `libavcodec`/`libavformat`/`libavfilter`/`libavutil`/`libavdevice`/
+  `libswscale`/`libswresample` 等 av* 库许可证：`LGPL version 3 or later`（因 `--enable-version3`）。
+- 按 mpv 官方发布说明（`ci` 与 `publish-release.sh`）口径：**LGPL 构建的整体二进制按
+  `LGPL-3.0-or-later` 分发**（GPL 构建才是 GPLv3，本构建不是 GPL 构建）。
+- 随附完整许可证文本（位于安装目录或便携包 `licenses/` 目录下）：
+  - `licenses/LGPL-3.0.txt` —— GNU Lesser General Public License Version 3（7,652 字节，
+    SHA-256 `e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118`）；
+  - `licenses/LGPL-2.1.txt` —— GNU Lesser General Public License Version 2.1（即上游包内
+    `LICENSE.LGPL` 原文，26,410 字节）；
+  - `licenses/GPL-3.0.txt` —— GNU General Public License Version 3（LGPL-3.0 引用 GPL-3.0
+    条款，LGPL-3.0 全文中的条文引用通过该文本完整提供）。
+- `libmpv-2.dll` 以独立动态链接库（DLL）形式提供，运行期通过标准 C Client API
+  （`LoadLibraryExW` + `GetProcAddress`）动态调用，主程序 `EnglishShadow.exe` 不含
+  libmpv 源代码且不静态链接 libmpv。
+- 随包 `libmpv-2.dll` 未经任何修改（官方原包原样解出），不附带任何担保（NO WARRANTY）。
+
+4. 对应源码（Corresponding Source）获取
+-------------------------------------
+- mpv 精确版本源码：
+  `https://github.com/mpv-player/mpv/archive/refs/tags/v0.42.0.tar.gz`
+  （仓库提交树：https://github.com/mpv-player/mpv/tree/v0.42.0 ）
+- FFmpeg 内嵌版本源码（`git-2026-11-04-baa68e6`）：
+  `https://github.com/FFmpeg/FFmpeg/archive/baa68e6.tar.gz`
+- 完整构建脚本与 CI 定义（公开上游仓库）：
+  `https://github.com/mpv-player/mpv/blob/v0.42.0/ci/build-mingw64-full.sh`
+  以及官方 Release v0.42.0 对应 GitHub Actions workflow 运行记录（官方公开 CI 产物）。
+- 随附源码获取说明同样作为网络可公开获取的对应源码索引；如上述上游归档地址发生迁移，
+  自本版本发布之日起 3 年内，任何持有本软件副本的用户均可通过发布方公示联系渠道请求
+  提供对应版本的完整源码归档下载方式。
+
+5. 用户替换权与 ABI 兼容说明（LGPL 第 4 条）
+----------------------------------------
+- 应用运行期**不校验** `libmpv-2.dll` 的文件哈希或数字签名，不阻止用户替换同名 DLL。
+- 用户可将本目录（`EnglishShadow.exe` 同级）的 `libmpv-2.dll` 替换为自己编译或第三方
+  构建的 x64 `libmpv-2.dll`，只要其导出标准 libmpv C Client API（Client API 主版本兼容，
+  例如本软件使用 `mpv_client_api_version() >= 0x20000` 的接口，最低仅调用 `client.h` 中
+  自 mpv 0.32 以来稳定的 `mpv_create`/`mpv_initialize`/`mpv_set_option_string`/
+  `mpv_get_property`/`mpv_set_property`/`mpv_command`/`mpv_observe_property`/
+  `mpv_wait_event`/`mpv_terminate_destroy`/`mpv_free` 等基础 C 接口）即可被本应用加载。
+- 注意：若用户替换为自己修改或 GPL 配置重新构建的 `libmpv-2.dll`，则替换后的库及其
+  衍生使用由用户自行承担相应许可证义务；官方随附包默认提供的是非 GPL 的 LGPL 构建。
+- 请勿单独拷贝 `EnglishShadow.exe` 到其他目录而遗漏 `libmpv-2.dll`：本应用采用运行时
+  动态加载，若缺少 `libmpv-2.dll` 会在应用内给出明确中文错误提示而不是启动崩溃。

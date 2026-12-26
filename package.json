@@ -1,0 +1,33 @@
+{
+  "name": "english-shadow",
+  "private": true,
+  "version": "1.1.1",
+  "type": "module",
+  "description": "English Shadow — 本地化英语影子跟读软件",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "themes:gen": "node scripts/gen-builtin-themes.mjs",
+    "themes:check": "node scripts/validate-themes.mjs",
+    "test:unit": "vitest run"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.1.1",
+    "ajv": "^8.17.1",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

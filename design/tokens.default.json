@@ -1,0 +1,140 @@
+{
+  "format": "english-shadow-tokens",
+  "schemaVersion": 1,
+  "description": "English Shadow 默认设计令牌。所有主要组件样式必须引用令牌，不得在组件内写死。",
+  "themes": {
+    "light": {
+      "appearance": { "mode": "light" },
+      "colors": {
+        "appBackground": "#F6F7F9",
+        "panelBackground": "#FFFFFF",
+        "secondaryBackground": "#EFF1F4",
+        "primaryText": "#1B1E23",
+        "secondaryText": "#5E6672",
+        "borderColor": "#DFE3E8",
+        "accentColor": "#3B6FB6",
+        "successColor": "#2E8B57",
+        "warningColor": "#C98A16",
+        "errorColor": "#C0392B",
+        "waveformColors": {
+          "background": "#E9ECF0",
+          "backgroundTrack": "#5E6672",
+          "originalVoice": "#3B6FB6",
+          "recording": "#2E8B57",
+          "playhead": "#D2452D",
+          "clipHighlight": "#3B6FB629",
+          "gridLine": "#DFE3E8",
+          "selectedTrack": "#3B6FB640"
+        }
+      },
+      "typography": {
+        "fontFamily": "system",
+        "fontSize": "medium",
+        "fontWeight": "regular",
+        "lineHeight": 1.5,
+        "letterSpacing": "normal"
+      },
+      "components": {
+        "buttonStyle": "outline",
+        "inputStyle": "outlined",
+        "menuStyle": "elevated",
+        "cardStyle": "outlined",
+        "borderRadius": "medium",
+        "shadowStyle": "subtle",
+        "panelStyle": "bordered"
+      },
+      "layout": {
+        "leftPanelWidth": 260,
+        "rightPanelWidth": 340,
+        "timelineHeight": 240,
+        "panelSpacing": 8,
+        "contentSpacing": 12
+      },
+      "regions": {
+        "videoPlayerStyle": "flat",
+        "timelineStyle": "workstation",
+        "audioTrackHeight": 56,
+        "waveformStyle": "filled",
+        "subtitleStyle": "plain",
+        "subtitleHighlight": "background",
+        "countdownStyle": "ring"
+      }
+    },
+    "dark": {
+      "appearance": { "mode": "dark" },
+      "colors": {
+        "appBackground": "#17191D",
+        "panelBackground": "#202329",
+        "secondaryBackground": "#262A31",
+        "primaryText": "#E7E9EC",
+        "secondaryText": "#969CA6",
+        "borderColor": "#343942",
+        "accentColor": "#83A8D4",
+        "successColor": "#5FB58A",
+        "warningColor": "#E0B054",
+        "errorColor": "#E06C5B",
+        "waveformColors": {
+          "background": "#1B1E23",
+          "backgroundTrack": "#7C8494",
+          "originalVoice": "#83A8D4",
+          "recording": "#5FB58A",
+          "playhead": "#E06C5B",
+          "clipHighlight": "#83A8D42E",
+          "gridLine": "#2C3138",
+          "selectedTrack": "#83A8D44D"
+        }
+      },
+      "typography": {
+        "fontFamily": "system",
+        "fontSize": "medium",
+        "fontWeight": "regular",
+        "lineHeight": 1.5,
+        "letterSpacing": "normal"
+      },
+      "components": {
+        "buttonStyle": "outline",
+        "inputStyle": "outlined",
+        "menuStyle": "elevated",
+        "cardStyle": "outlined",
+        "borderRadius": "medium",
+        "shadowStyle": "subtle",
+        "panelStyle": "bordered"
+      },
+      "layout": {
+        "leftPanelWidth": 260,
+        "rightPanelWidth": 340,
+        "timelineHeight": 240,
+        "panelSpacing": 8,
+        "contentSpacing": 12
+      },
+      "regions": {
+        "videoPlayerStyle": "flat",
+        "timelineStyle": "workstation",
+        "audioTrackHeight": 56,
+        "waveformStyle": "filled",
+        "subtitleStyle": "plain",
+        "subtitleHighlight": "background",
+        "countdownStyle": "ring"
+      }
+    }
+  },
+  "scales": {
+    "fontFamily": {
+      "system": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei UI\", system-ui, sans-serif",
+      "sans": "\"Segoe UI\", \"Microsoft YaHei UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "serif": "\"Cambria\", \"Georgia\", \"Songti SC\", \"SimSun\", serif",
+      "mono": "\"Cascadia Mono\", \"Consolas\", \"Courier New\", monospace",
+      "rounded": "\"Segoe UI Variable Display\", \"Yuanti SC\", \"Microsoft YaHei UI\", system-ui, sans-serif"
+    },
+    "fontSize": { "small": 13, "medium": 14, "large": 16 },
+    "fontWeight": { "regular": 400, "medium": 500, "semibold": 600 },
+    "letterSpacing": { "tight": "-0.01em", "normal": "0em", "wide": "0.04em" },
+    "borderRadius": { "none": 0, "small": 4, "medium": 8, "large": 14, "pill": 999 },
+    "shadow": {
+      "none": "none",
+      "subtle": "0 1px 2px rgba(0,0,0,0.08)",
+      "medium": "0 4px 12px rgba(0,0,0,0.14)",
+      "strong": "0 10px 28px rgba(0,0,0,0.24)"
+    }
+  }
+}

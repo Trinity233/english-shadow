@@ -1,0 +1,84 @@
+FFmpeg / FFprobe 随包二进制：许可证、对应源码（Corresponding Source）与编译构建说明
+==================================================================================
+文件生成时间：随 English Shadow v1.0.6 发布整理（所有版本号、SHA-256、提交号均来自实测与上游提交记录核验）
+
+一、随包分发的两个二进制（原样未修改再分发）
+--------------------------------------------
+1) ffmpeg/ffmpeg.exe
+   - 二进制版本：FFmpeg N-92722-gf22fcd4483（2018-12 构建，Zeranoe 历史构建，npm @ffmpeg-installer/win32-x64 4.1.0 内嵌版本标记 "ffmpeg": "20181217-f22fcd4"）
+   - 精确对应上游 git commit：f22fcd4483fca8dda10e035906b8f8bc60f8b69c（短前缀 f22fcd4483）
+   - 提交页：https://github.com/FFmpeg/FFmpeg/commit/f22fcd4483fca8dda10e035906b8f8bc60f8b69c
+   - 固定源码归档（tar.gz）：https://github.com/FFmpeg/FFmpeg/archive/f22fcd4483fca8dda10e035906b8f8bc60f8b69c.tar.gz
+   - 固定源码归档（zip）：https://github.com/FFmpeg/FFmpeg/archive/f22fcd4483fca8dda10e035906b8f8bc60f8b69c.zip
+   - 二进制 SHA-256：c8abc49e7be62dde8e12972af373959e0076a7b8dc8040eb45978e0608f8781e
+
+2) ffmpeg/ffprobe.exe
+   - 二进制版本：FFprobe 2023-02-13-git-2296078397-essentials_build-www.gyan.dev（gyan.dev essentials 静态构建，npm @ffprobe-installer/win32-x64 5.1.0 内嵌版本标记 "ffprobe": "20230213-2296078"）
+   - 精确对应上游 git commit：22960783978d9e0b6d4a4ed21f503bd24662aa7e（短前缀 2296078397）
+   - 提交页：https://github.com/FFmpeg/FFmpeg/commit/22960783978d9e0b6d4a4ed21f503bd24662aa7e
+   - 固定源码归档（tar.gz）：https://github.com/FFmpeg/FFmpeg/archive/22960783978d9e0b6d4a4ed21f503bd24662aa7e.tar.gz
+   - 固定源码归档（zip）：https://github.com/FFmpeg/FFmpeg/archive/22960783978d9e0b6d4a4ed21f503bd24662aa7e.zip
+   - 构建脚本仓库（gyan codexffmpeg）：https://github.com/GyanD/codexffmpeg （2023-02 时段构建脚本对应 release 分支历史）
+   - 二进制 SHA-256：f28c4751e7367205267025aaf0fcfc921e34d9b7edaa46bd9c8abaf367fc9051
+
+注意：这两个二进制虽然扩展名/目录相同，但**版本与构建批次不同**（ffmpeg.exe 为 2018 N-92722，ffprobe.exe 为 2023-02-13 构建），二者均开启 `--enable-gpl --enable-version3`，整体许可证均为 **GPL-3.0-or-later**。Zeranoe 官方网站已关停，请以上述 FFmpeg 官方 git 提交归档链接与下方第三方库源码获取说明为准。
+
+二、完整 -version 输出与 configuration
+--------------------------------------
+【ffmpeg.exe -version】
+ffmpeg version N-92722-gf22fcd4483 Copyright (c) 2000-2018 the FFmpeg developers
+built with gcc 8.2.1 (GCC) 20181201
+configuration: --enable-gpl --enable-version3 --enable-sdl2 --enable-fontconfig --enable-gnutls --enable-iconv --enable-libass --enable-libbluray --enable-libfreetype --enable-libmp3lame --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-libopus --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libtheora --enable-libtwolame --enable-libvpx --enable-libwavpack --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libzimg --enable-lzma --enable-zlib --enable-gmp --enable-libvidstab --enable-libvorbis --enable-libvo-amrwbenc --enable-libmysofa --enable-libspeex --enable-libxvid --enable-libaom --enable-libmfx --enable-amf --enable-ffnvcodec --enable-cuvid --enable-d3d11va --enable-nvenc --enable-nvdec --enable-dxva2 --enable-avisynth --enable-libopenmpt
+libavutil      56. 24.101 / 56. 24.101
+libavcodec     58. 42.102 / 58. 42.102
+libavformat    58. 24.101 / 58. 24.101
+libavdevice    58.  6.101 / 58.  6.101
+libavfilter     7. 46.101 /  7. 46.101
+libswscale      5.  4.100 /  5.  4.100
+libswresample   3.  4.100 /  3.  4.100
+libpostproc    55.  4.100 / 55.  4.100
+
+【ffprobe.exe -version】
+ffprobe version 2023-02-13-git-2296078397-essentials_build-www.gyan.dev Copyright (c) 2007-2023 the FFmpeg developers
+built with gcc 12.2.0 (Rev10, Built by MSYS2 project)
+configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-ffnvcodec --enable-nvdec --enable-nvenc --enable-d3d11va --enable-dxva2 --enable-libvpl --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband
+libavutil      58.  1.100 / 58.  1.100
+libavcodec     60.  2.100 / 60.  2.100
+libavformat    60.  2.100 / 60.  2.100
+libavdevice    60.  0.100 / 60.  0.100
+libavfilter     9.  1.100 /  9.  1.100
+libswscale      7.  0.100 /  7.  0.100
+libswresample   4.  9.100 /  4.  9.100
+libpostproc    57.  0.100 / 57.  0.100
+
+三、外部依赖库源码获取说明（用于补齐完整 Corresponding Source 中的第三方静态库源码）
+---------------------------------------------------------------------------------
+两个构建在编译时静态链接的主要外部依赖及其上游源码仓库（请按上述 configuration 中启用的 `--enable-*` 项与对应版本构建）：
+- x264（libx264，GPL-2.0-or-later）：https://code.videolan.org/videolan/x264
+- x265（libx265，GPL-2.0-or-later）：https://bitbucket.org/multicoreware/x265_git（镜像 https://github.com/videolan/x265）
+- GnuTLS（LGPL-3.0-or-later）：https://gitlab.com/gnutls/gnutls（发布包 https://www.gnupg.org/download/ 或 https://www.gnutls.org/download.html）
+- GMP（LGPL-3.0+/GPL-2.0+）：https://gmplib.org/ （镜像 https://ftp.gnu.org/gnu/gmp/）
+- libmp3lame（LAME，LGPL-2.1+）：https://lame.sourceforge.io/ （https://sourceforge.net/projects/lame/files/lame/）
+- libopus（BSD-3-Clause）：https://github.com/xiph/opus
+- libvpx（BSD-3-Clause）：https://chromium.googlesource.com/webm/libvpx （镜像 https://github.com/webmproject/libvpx）
+- libaom（BSD-2-Clause）：https://aomedia.googlesource.com/aom （镜像 https://github.com/AllianceforOpenMedia/aom）
+- libass（ISC）：https://github.com/libass/libass
+- FreeType（FTL / GPL-2.0）：https://gitlab.freedesktop.org/freetype/freetype （https://download.savannah.gnu.org/releases/freetype/）
+- fontconfig / libxml2 / zlib / xz(lzma) / iconv(libiconv) / openjpeg / vorbis / theora / vpx / speex / opencore-amr / mysofa / shine / twolame / wavpack / webp / openmpt / bluray / zimg：
+  分别对应上游官方仓库（fontconfig: https://gitlab.freedesktop.org/fontconfig/fontconfig ; libxml2: https://gitlab.gnome.org/GNOME/libxml2 ; zlib: https://zlib.net/ ; xz: https://tukaani.org/xz/ ; openjpeg: https://github.com/uclouvain/openjpeg ; xiph 系列: https://github.com/xiph ; libwebp: https://chromium.googlesource.com/webm/libwebp ; libopenmpt: https://lib.openmpt.org/ ; libbluray: https://code.videolan.org/videolan/libbluray ; zimg: https://github.com/sekrit-twc/zimg）。
+- 仅 ffprobe.exe（2023 gyan essentials）额外启用：libvmaf（https://github.com/Netflix/vmaf）、librubberband（https://github.com/breakfastquay/rubberband）、libgsm（http://libgsm.sourcearchive.com/ 或 https://packages.debian.org/source/stable/libgsm）、libgme（https://github.com/libgme/game-music-emu）、libopenmpt（https://lib.openmpt.org/）、libsrt（https://github.com/Haivision/srt）、libssh（https://gitlab.com/libssh/libssh-mirror）、libzmq（https://github.com/zeromq/libzmq）、libfribidi（https://github.com/fribidi/fribidi）、libvidstab（https://github.com/georgmartius/vid.stab）、libvpl（https://github.com/intel/libvpl）等，详见上述完整 configuration 行。
+- FFmpeg 上游各子库许可证声明全文位于对应精确 commit 源码归档根目录 `LICENSE.md` 与各 `libav*`/`libsw*`/`compat` 子目录 LICENSE 文件（固定归档 URL 见上），常用宽松许可证文本已摘录于随附 `licenses/THIRD-PARTY-LIB-LICENSES.txt`。
+
+四、3 年 Corresponding Source 书面获取承诺（依据 GNU GPL v3 第 6 条）
+-------------------------------------------------------------------
+发布方（English Shadow 软件提供方）在此明确承诺：
+1. 自本版本（English Shadow v1.0.6）发布之日起 **不少于 3 年** 的有效期内，任何持有上述随包 `ffmpeg.exe` / `ffprobe.exe` 副本的人，均有权向发布方请求获取与该二进制对应的完整 Corresponding Source（包括上述精确 commit 的 FFmpeg 源码、完整 configure 构建参数说明、构建脚本及对应外部静态链接库的源码版本说明/快照）。
+2. 请求方式：通过本软件分发渠道（软件下载发布页 / 交付页 / 随附交付说明中公示的项目维护者邮箱或 Issue 链接，本仓库未绑定公开远程 git remote，发布方在每次分发该二进制的渠道同步公示具体邮箱或 Issue 地址）提交请求，并注明二进制 SHA-256（`c8abc49e7be62dde8e12972af373959e0076a7b8dc8040eb45978e0608f8781e` 或 `f28c4751e7367205267025aaf0fcfc921e34d9b7edaa46bd9c8abaf367fc9051`）与本文件名。
+3. 发布方在收到有效请求后 **30 日内**，以公开网络下载链接方式免费提供上述对应源码归档（不收取超出合理复制介质成本的任何费用），保证链接在承诺期内可访问；对于网络托管限制造成的临时失效，发布方在收到通知后 7 日内更换有效下载地址。
+4. 以上源码获取承诺独立于二进制本身是否继续维护，覆盖本版本随包分发的确切二进制副本。
+
+五、许可证与担保声明
+--------------------
+- 两个二进制均按 **GPL-3.0-or-later** 原样再分发，许可证全文见随附 `licenses/GPL-3.0.txt`（官方 https://www.gnu.org/licenses/gpl-3.0.txt）。
+- 本软件不修改 FFmpeg/FFprobe 源码，不反向去除版权信息；二进制按 GPL-3.0 第 15–17 条 **不提供任何担保（NO WARRANTY）**。
+- 本软件通过操作系统独立子进程（命令行参数与标准输出/媒体文件）调用这两个可执行文件，主程序（Rust 与 JavaScript）不链接 FFmpeg 库代码，主程序自身许可不受 GPL 影响；经 FFmpeg 处理的媒体文件适用原素材自身权利，不因使用 GPL 工具转码而成为 GPL 作品（GPL-3.0 第 2 条）。

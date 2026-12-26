@@ -1,0 +1,48 @@
+# 依赖与前端构建产物
+node_modules/
+dist/
+dist-release/
+dist-portable/
+
+# Tauri / Rust 构建产物
+src-tauri/target/
+src-tauri/gen/
+prototypes/*/target/
+prototypes/*/dist/
+prototypes/*/gen/
+*.exe
+*.dll
+
+# Python 虚拟环境、模型、缓存与测试素材
+ai/venv/
+ai/models/
+ai/test-clips/
+.venv/
+__pycache__/
+*.py[cod]
+
+# 本地工具链、测试素材与运行时
+.toolchain/
+.libmpv-runtime/
+test-media/
+.mp4-compat-work/
+
+# 验收证据二进制与个人备份（含本机路径/用户素材）
+*-evidence/
+docs/**/evidence/
+*.png
+*.jpg
+*.jpeg
+*.wav
+*.mp3
+*.mp4
+*.miora
+*.bak
+*.zip
+*.log
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-shadow.local/schemas/esh-theme.schema.json",
+  "title": "English Shadow Theme File (.esh-theme.json)",
+  "description": "主题文件只允许调整设计令牌、受控组件样式与有限布局预设。禁止任何脚本、HTML、可执行内容、外部资源地址或源代码修改指令。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "schemaVersion", "themeId", "name", "appearance", "designTokens"],
+  "properties": {
+    "format": {
+      "const": "english-shadow-theme",
+      "description": "固定格式标识，不匹配则拒绝导入。"
+    },
+    "schemaVersion": {
+      "const": 1,
+      "description": "主题规范版本。当前仅支持 1；未知版本必须拒绝并提示。"
+    },
+    "themeId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$",
+      "description": "主题稳定 ID，仅允许小写字母、数字、下划线与连字符。"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "appearance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": {
+          "enum": ["light", "dark"],
+          "description": "外观模式。跟随系统由应用设置决定，不写入主题文件。"
+        }
+      }
+    },
+    "designTokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["colors"],
+      "properties": {
+        "colors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "appBackground",
+            "panelBackground",
+            "secondaryBackground",
+            "primaryText",
+            "secondaryText",
+            "borderColor",
+            "accentColor",
+            "successColor",
+            "warningColor",
+            "errorColor",
+            "waveformColors"
+          ],
+          "properties": {
+            "appBackground": { "$ref": "#/$defs/color" },
+            "panelBackground": { "$ref": "#/$defs/color" },
+            "secondaryBackground": { "$ref": "#/$defs/color" },
+            "primaryText": { "$ref": "#/$defs/color" },
+            "secondaryText": { "$ref": "#/$defs/color" },
+            "borderColor": { "$ref": "#/$defs/color" },
+            "accentColor": { "$ref": "#/$defs/color" },
+            "successColor": { "$ref": "#/$defs/color" },
+            "warningColor": { "$ref": "#/$defs/color" },
+            "errorColor": { "$ref": "#/$defs/color" },
+            "waveformColors": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "background",
+                "backgroundTrack",
+                "originalVoice",
+                "recording",
+                "playhead",
+                "clipHighlight",
+                "gridLine",
+                "selectedTrack"
+              ],
+              "properties": {
+                "background": { "$ref": "#/$defs/color" },
+                "backgroundTrack": { "$ref": "#/$defs/color" },
+                "originalVoice": { "$ref": "#/$defs/color" },
+                "recording": { "$ref": "#/$defs/color" },
+                "playhead": { "$ref": "#/$defs/color" },
+                "clipHighlight": { "$ref": "#/$defs/color" },
+                "gridLine": { "$ref": "#/$defs/color" },
+                "selectedTrack": { "$ref": "#/$defs/color" }
+              }
+            }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "fontFamily": {
+              "enum": ["system", "sans", "serif", "mono", "rounded"],
+              "description": "仅允许本地字体栈枚举。禁止任何远程字体 URL 或 @font-face 定义。"
+            },
+            "fontSize": { "enum": ["small", "medium", "large"] },
+            "fontWeight": { "enum": ["regular", "medium", "semibold"] },
+            "lineHeight": { "type": "number", "minimum": 1.2, "maximum": 2.0 },
+            "letterSpacing": { "enum": ["tight", "normal", "wide"] }
+          }
+        },
+        "components": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "buttonStyle": { "enum": ["solid", "outline", "minimal", "ghost"] },
+            "inputStyle": { "enum": ["outlined", "filled", "underline"] },
+            "menuStyle": { "enum": ["flat", "elevated", "translucent"] },
+            "cardStyle": { "enum": ["flat", "outlined", "soft", "elevated"] },
+            "borderRadius": { "enum": ["none", "small", "medium", "large", "pill"] },
+            "shadowStyle": { "enum": ["none", "subtle", "medium", "strong"] },
+            "panelStyle": { "enum": ["flat", "soft", "glass", "bordered"] }
+          }
+        },
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "受控布局参数。应用前必须预览并经用户确认，不得直接覆盖用户自行调整的面板尺寸。",
+          "properties": {
+            "leftPanelWidth": { "type": "integer", "minimum": 180, "maximum": 560 },
+            "rightPanelWidth": { "type": "integer", "minimum": 220, "maximum": 640 },
+            "timelineHeight": { "type": "integer", "minimum": 120, "maximum": 560 },
+            "panelSpacing": { "type": "integer", "minimum": 0, "maximum": 24 },
+            "contentSpacing": { "type": "integer", "minimum": 0, "maximum": 32 }
+          }
+        },
+        "regions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "videoPlayerStyle": { "enum": ["flat", "cinema", "minimal"] },
+            "timelineStyle": { "enum": ["minimal", "workstation", "compact"] },
+            "audioTrackHeight": { "type": "integer", "minimum": 24, "maximum": 96 },
+            "waveformStyle": { "enum": ["bars", "line", "filled"] },
+            "subtitleStyle": { "enum": ["plain", "card", "minimal"] },
+            "subtitleHighlight": { "enum": ["background", "underline", "text", "glow"] },
+            "countdownStyle": { "enum": ["ring", "ring-minimal", "pulse"] }
+          }
+        }
+      }
+    },
+    "componentStyles": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "受控组件样式覆盖。键名必须在白名单内，值仅允许下列安全属性。",
+      "properties": {
+        "player": { "$ref": "#/$defs/componentStyle" },
+        "timeline": { "$ref": "#/$defs/componentStyle" },
+        "subtitlePanel": { "$ref": "#/$defs/componentStyle" },
+        "fileTree": { "$ref": "#/$defs/componentStyle" },
+        "button": { "$ref": "#/$defs/componentStyle" },
+        "input": { "$ref": "#/$defs/componentStyle" },
+        "menu": { "$ref": "#/$defs/componentStyle" },
+        "card": { "$ref": "#/$defs/componentStyle" },
+        "settingsPanel": { "$ref": "#/$defs/componentStyle" },
+        "aiThemeStudio": { "$ref": "#/$defs/componentStyle" }
+      }
+    },
+    "optionalLayoutPreset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preset"],
+      "description": "布局预设。应用前必须预览并由用户显式确认；不允许静默更改布局。",
+      "properties": {
+        "preset": {
+          "enum": ["balanced", "wide-subtitle", "wide-timeline", "compact"]
+        },
+        "note": { "type": "string", "maxLength": 200 }
+      }
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+      "description": "仅允许十六进制颜色：#RGB / #RRGGBB / #RRGGBBAA。禁止 rgb()、hsl()、url()、渐变与任何表达式。"
+    },
+    "componentStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "background": { "$ref": "#/$defs/color" },
+        "borderColor": { "$ref": "#/$defs/color" },
+        "textColor": { "$ref": "#/$defs/color" },
+        "borderRadius": { "enum": ["none", "small", "medium", "large", "pill"] },
+        "shadow": { "enum": ["none", "subtle", "medium", "strong"] },
+        "padding": { "type": "integer", "minimum": 0, "maximum": 32 },
+        "opacity": { "type": "number", "minimum": 0.5, "maximum": 1.0 },
+        "backdropBlur": { "type": "integer", "minimum": 0, "maximum": 24 }
+      }
+    }
+  }
+}

@@ -1,0 +1,1402 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://english-shadow.local/schemas/project.schema.json",
+  "title": "English Shadow Project File (project.json)",
+  "description": "单项目状态文件。所有素材引用必须使用相对项目根目录的路径；ID 一经生成不得变更。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schemaVersion",
+    "projectId",
+    "displayName",
+    "createdAt",
+    "updatedAt",
+    "source",
+    "clips",
+    "tracks",
+    "ui"
+  ],
+  "properties": {
+    "format": {
+      "const": "english-shadow-project"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "projectId": {
+      "type": "string",
+      "pattern": "^prj_[a-z0-9]{6,32}$",
+      "description": "稳定项目 ID，文件夹重命名后保持不变。"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "video"
+      ],
+      "properties": {
+        "video": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "relPath",
+            "durationSec",
+            "width",
+            "height",
+            "fps"
+          ],
+          "properties": {
+            "relPath": {
+              "$ref": "#/$defs/relPath"
+            },
+            "fileName": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 260
+            },
+            "sizeBytes": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "container": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 32
+            },
+            "durationSec": {
+              "type": "number",
+              "minimum": 0
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fps": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 240
+            },
+            "videoCodec": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 32
+            },
+            "audioCodec": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 32
+            },
+            "audioSampleRate": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 8000,
+              "maximum": 192000
+            },
+            "audioChannels": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 8
+            }
+          }
+        },
+        "audio": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "relPath"
+              ],
+              "properties": {
+                "relPath": {
+                  "$ref": "#/$defs/relPath"
+                },
+                "sampleRate": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 8000,
+                  "maximum": 192000
+                },
+                "channels": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 8
+                },
+                "durationSec": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "subtitles": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "srt",
+            "vtt"
+          ],
+          "properties": {
+            "srt": {
+              "$ref": "#/$defs/relPath"
+            },
+            "vtt": {
+              "$ref": "#/$defs/relPath"
+            },
+            "language": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "engine": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "model": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "generatedAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "edited": {
+              "type": "boolean"
+            },
+            "cueCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "wordTimestamps": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    },
+    "separation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "none",
+            "running",
+            "done",
+            "failed"
+          ]
+        },
+        "engine": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 32
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "hopSec": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.5,
+          "maximum": 8
+        },
+        "chunkSec": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 2,
+          "maximum": 12
+        },
+        "rangeStartSec": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "rangeEndSec": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "elapsedSec": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "startedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "completedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "errorMessage": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        },
+        "background": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "relPath"
+              ],
+              "properties": {
+                "relPath": {
+                  "$ref": "#/$defs/relPath"
+                },
+                "sampleRate": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 8000,
+                  "maximum": 192000
+                },
+                "channels": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 8
+                },
+                "durationSec": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "voice": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "relPath"
+              ],
+              "properties": {
+                "relPath": {
+                  "$ref": "#/$defs/relPath"
+                },
+                "sampleRate": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 8000,
+                  "maximum": 192000
+                },
+                "channels": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1,
+                  "maximum": 8
+                },
+                "durationSec": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "history": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/separationRun"
+          }
+        },
+        "clipId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "当前激活分离归属的学习片段 ID"
+        }
+      }
+    },
+    "clips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "clipId",
+          "startSec",
+          "endSec",
+          "recordings"
+        ],
+        "properties": {
+          "clipId": {
+            "type": "string",
+            "pattern": "^clip_[a-z0-9]{2,32}$"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 80
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "startSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "endSec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "createdAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "activeRecordingId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "当前选中的人声素材；null 表示使用原始人声。"
+          },
+          "voiceGroupDeleted": {
+            "type": "boolean",
+            "description": "非破坏删除标记：为 true 时该片段的人声素材组被隐藏，物理文件仍保留，可撤销恢复。"
+          },
+          "recordings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "recordingId",
+                "relPath",
+                "createdAt"
+              ],
+              "properties": {
+                "recordingId": {
+                  "type": "string",
+                  "pattern": "^rec_[a-z0-9]{2,32}$"
+                },
+                "relPath": {
+                  "$ref": "#/$defs/relPath"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "durationSec": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "sampleRate": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "channels": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "delayMs": {
+                  "type": "integer",
+                  "minimum": -2000,
+                  "maximum": 2000
+                },
+                "deletedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time",
+                  "description": "非破坏删除时间；null 表示有效。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "trackId",
+          "kind"
+        ],
+        "properties": {
+          "trackId": {
+            "type": "string",
+            "pattern": "^trk_[a-z0-9]{2,32}$"
+          },
+          "kind": {
+            "enum": [
+              "mixed",
+              "background",
+              "originalVoice",
+              "recording"
+            ],
+            "description": "mixed = 分离前的原始混合音频轨道；background = 背景声；originalVoice = 原始人声；recording = 个人录音。"
+          },
+          "relPath": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/relPath"
+              }
+            ]
+          },
+          "clipId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recordingId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "gainDb": {
+            "type": "number",
+            "minimum": -60,
+            "maximum": 12
+          },
+          "locked": {
+            "type": "boolean",
+            "description": "背景声轨道恒为 true：不参与人声切换、不可删除、不作为替换对象。"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "用户自定义音轨显示名称（可选）"
+          },
+          "deletedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "非破坏软删除时间；存在时轨道不渲染、不参与混音，可通过撤销恢复"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "background"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "locked"
+              ],
+              "properties": {
+                "locked": {
+                  "const": true
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "recording"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "clipId",
+                "recordingId",
+                "relPath"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "originalVoice"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "relPath"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "ui": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lastPlayheadSec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "selectedClipId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "selectedTrackId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "activeVoice": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "original 或某个 recordingId。"
+        }
+      }
+    },
+    "aiState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "subtitleTask": {
+          "$ref": "#/$defs/taskState"
+        },
+        "separationTask": {
+          "$ref": "#/$defs/taskState"
+        }
+      }
+    },
+    "deletedClips": {
+      "type": "array",
+      "description": "已级联删除的学习片段墓碑（非破坏恢复凭据，不属于活跃片段列表）。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "clip",
+          "deletedAt"
+        ],
+        "properties": {
+          "clip": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "clipId",
+              "startSec",
+              "endSec",
+              "recordings"
+            ],
+            "properties": {
+              "clipId": {
+                "type": "string",
+                "pattern": "^clip_[a-z0-9]{2,32}$"
+              },
+              "label": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 80
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "startSec": {
+                "type": "number",
+                "minimum": 0
+              },
+              "endSec": {
+                "type": "number",
+                "minimum": 0
+              },
+              "createdAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "activeRecordingId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "当前选中的人声素材；null 表示使用原始人声。"
+              },
+              "voiceGroupDeleted": {
+                "type": "boolean",
+                "description": "非破坏删除标记：为 true 时该片段的人声素材组被隐藏，物理文件仍保留，可撤销恢复。"
+              },
+              "recordings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "recordingId",
+                    "relPath",
+                    "createdAt"
+                  ],
+                  "properties": {
+                    "recordingId": {
+                      "type": "string",
+                      "pattern": "^rec_[a-z0-9]{2,32}$"
+                    },
+                    "relPath": {
+                      "$ref": "#/$defs/relPath"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "durationSec": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "sampleRate": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "channels": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "delayMs": {
+                      "type": "integer",
+                      "minimum": -2000,
+                      "maximum": 2000
+                    },
+                    "deletedAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time",
+                      "description": "非破坏删除时间；null 表示有效。"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "deletedAt": {
+            "type": "string"
+          },
+          "recordingTracks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trackId",
+                "kind"
+              ],
+              "properties": {
+                "trackId": {
+                  "type": "string",
+                  "pattern": "^trk_[a-z0-9]{2,32}$"
+                },
+                "kind": {
+                  "enum": [
+                    "mixed",
+                    "background",
+                    "originalVoice",
+                    "recording"
+                  ],
+                  "description": "mixed = 分离前的原始混合音频轨道；background = 背景声；originalVoice = 原始人声；recording = 个人录音。"
+                },
+                "relPath": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/relPath"
+                    }
+                  ]
+                },
+                "clipId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "recordingId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "gainDb": {
+                  "type": "number",
+                  "minimum": -60,
+                  "maximum": 12
+                },
+                "locked": {
+                  "type": "boolean",
+                  "description": "背景声轨道恒为 true：不参与人声切换、不可删除、不作为替换对象。"
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "用户自定义音轨显示名称（可选）"
+                },
+                "deletedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "非破坏软删除时间；存在时轨道不渲染、不参与混音，可通过撤销恢复"
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "kind": {
+                        "const": "background"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "locked"
+                    ],
+                    "properties": {
+                      "locked": {
+                        "const": true
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "kind": {
+                        "const": "recording"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "clipId",
+                      "recordingId",
+                      "relPath"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "kind": {
+                        "const": "originalVoice"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "relPath"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "previouslyActiveRecordingIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "separationSnapshot": {
+            "$ref": "#/properties/separation",
+            "description": "删除前分离状态快照（恢复时还原分离区间与波形关联）"
+          }
+        }
+      }
+    },
+    "subtitleTracks": {
+      "type": "array",
+      "description": "多字幕轨道注册表（AI、外部导入、已编辑、不同语言轨道独立保存）。",
+      "items": {
+        "$ref": "#/$defs/subtitleTrack"
+      }
+    },
+    "activeSubtitleTrackId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "secondarySubtitleTrackId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "$defs": {
+    "separationRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sepId",
+        "startSec",
+        "endSec",
+        "background",
+        "voice"
+      ],
+      "properties": {
+        "sepId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]{2,64}$"
+        },
+        "engine": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 32
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "hopSec": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.5,
+          "maximum": 8
+        },
+        "startSec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "endSec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "completedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "elapsedSec": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "background": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "relPath"
+          ],
+          "properties": {
+            "relPath": {
+              "$ref": "#/$defs/relPath"
+            },
+            "sampleRate": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 8000,
+              "maximum": 192000
+            },
+            "channels": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 8
+            },
+            "durationSec": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "voice": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "relPath"
+          ],
+          "properties": {
+            "relPath": {
+              "$ref": "#/$defs/relPath"
+            },
+            "sampleRate": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 8000,
+              "maximum": 192000
+            },
+            "channels": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "maximum": 8
+            },
+            "durationSec": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "clipId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "该分离历史版本归属的学习片段 ID"
+        }
+      }
+    },
+    "relPath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400,
+      "pattern": "^(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$))(?![A-Za-z]:)(?![\\\\/])[^\\u0000]*$",
+      "description": "相对项目根目录的路径。禁止绝对路径、盘符、.. 上跳与空字节。"
+    },
+    "taskState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "idle",
+            "queued",
+            "running",
+            "done",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64
+        },
+        "updatedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "errorMessage": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        }
+      }
+    },
+    "subtitleTrack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trackId",
+        "source",
+        "name",
+        "format",
+        "language",
+        "edited",
+        "parsedRelPath",
+        "currentRelPath",
+        "srtRelPath",
+        "vttRelPath",
+        "offsetMs",
+        "cueCount",
+        "wordTimestamps",
+        "importedAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "trackId": {
+          "type": "string",
+          "pattern": "^sub_[a-z0-9_]+$",
+          "maxLength": 64
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "ai",
+            "imported"
+          ]
+        },
+        "origin": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "mkv_embedded",
+            "external_file",
+            null
+          ]
+        },
+        "mkvMeta": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "containerFormat",
+            "matroskaTrackNumber",
+            "mkvTrackIndex",
+            "ffStreamIndex",
+            "codecId",
+            "defaultFlag",
+            "forcedFlag",
+            "hearingImpairedFlag"
+          ],
+          "properties": {
+            "containerFormat": {
+              "type": "string",
+              "maxLength": 32
+            },
+            "matroskaTrackNumber": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mkvTrackIndex": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "trackUid": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 32
+            },
+            "ffStreamIndex": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "codecId": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "ffmpegCodecName": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 64
+            },
+            "originalTrackName": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200
+            },
+            "languageTag": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 32
+            },
+            "defaultFlag": {
+              "type": "boolean"
+            },
+            "forcedFlag": {
+              "type": "boolean"
+            },
+            "hearingImpairedFlag": {
+              "type": "boolean"
+            }
+          }
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "asr",
+            "srt",
+            "vtt",
+            "ass",
+            "ssa",
+            "lrc",
+            "txt"
+          ]
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 32
+        },
+        "edited": {
+          "type": "boolean"
+        },
+        "originalRelPath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 400
+        },
+        "parsedRelPath": {
+          "type": "string",
+          "pattern": "^subtitles/"
+        },
+        "currentRelPath": {
+          "type": "string",
+          "pattern": "^subtitles/"
+        },
+        "srtRelPath": {
+          "type": "string",
+          "pattern": "^subtitles/"
+        },
+        "vttRelPath": {
+          "type": "string",
+          "pattern": "^subtitles/"
+        },
+        "offsetMs": {
+          "type": "integer",
+          "minimum": -3600000,
+          "maximum": 3600000
+        },
+        "cueCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wordTimestamps": {
+          "type": "boolean"
+        },
+        "encoding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 32
+        },
+        "styleMeta": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "importedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

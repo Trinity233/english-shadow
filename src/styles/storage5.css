@@ -1,0 +1,75 @@
+/* 阶段 5：存储设置与 AI 处理设置面板补充样式（颜色全部走设计令牌） */
+
+.es-storage-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 8px 0;
+  font-size: 12px;
+  color: var(--es-color-secondary-text);
+}
+
+.es-storage-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.es-storage-wrap-text {
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.es-storage-confirm-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--es-color-border);
+  border-radius: var(--es-radius, 6px);
+  background: var(--es-color-secondary-background);
+}
+
+.es-storage-alert-error,
+.es-storage-alert-ok,
+.es-storage-alert-info {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: var(--es-radius, 6px);
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.es-storage-alert-error {
+  color: #d64545;
+  background: rgba(214, 69, 69, 0.1);
+  border: 1px solid rgba(214, 69, 69, 0.35);
+}
+
+.es-storage-alert-ok {
+  color: var(--es-color-primary-text);
+  background: rgba(46, 160, 67, 0.12);
+  border: 1px solid rgba(46, 160, 67, 0.35);
+}
+
+.es-storage-alert-info {
+  color: var(--es-color-secondary-text);
+  background: var(--es-color-secondary-background);
+  border: 1px solid var(--es-color-border);
+}
+
+.es-storage-model-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--es-color-border);
+  border-radius: var(--es-radius, 6px);
+  margin-bottom: 6px;
+}
+
+.es-storage-model-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}

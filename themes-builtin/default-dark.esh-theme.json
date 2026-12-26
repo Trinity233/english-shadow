@@ -1,0 +1,66 @@
+{
+  "format": "english-shadow-theme",
+  "schemaVersion": 1,
+  "themeId": "default-dark",
+  "name": "默认深色",
+  "description": "默认配色，清晰的中性灰与蓝色强调色",
+  "appearance": {
+    "mode": "dark"
+  },
+  "designTokens": {
+    "colors": {
+      "appBackground": "#17191D",
+      "panelBackground": "#202329",
+      "secondaryBackground": "#262A31",
+      "primaryText": "#E7E9EC",
+      "secondaryText": "#969CA6",
+      "borderColor": "#343942",
+      "accentColor": "#83A8D4",
+      "successColor": "#5FB58A",
+      "warningColor": "#E0B054",
+      "errorColor": "#E06C5B",
+      "waveformColors": {
+        "background": "#1B1E23",
+        "backgroundTrack": "#7C8494",
+        "originalVoice": "#83A8D4",
+        "recording": "#5FB58A",
+        "playhead": "#E06C5B",
+        "clipHighlight": "#83A8D42E",
+        "gridLine": "#2C3138",
+        "selectedTrack": "#83A8D44D"
+      }
+    },
+    "typography": {
+      "fontFamily": "system",
+      "fontSize": "medium",
+      "fontWeight": "regular",
+      "lineHeight": 1.5,
+      "letterSpacing": "normal"
+    },
+    "components": {
+      "buttonStyle": "outline",
+      "inputStyle": "outlined",
+      "menuStyle": "elevated",
+      "cardStyle": "outlined",
+      "borderRadius": "medium",
+      "shadowStyle": "subtle",
+      "panelStyle": "bordered"
+    },
+    "layout": {
+      "leftPanelWidth": 260,
+      "rightPanelWidth": 340,
+      "timelineHeight": 240,
+      "panelSpacing": 8,
+      "contentSpacing": 12
+    },
+    "regions": {
+      "videoPlayerStyle": "flat",
+      "timelineStyle": "workstation",
+      "audioTrackHeight": 56,
+      "waveformStyle": "filled",
+      "subtitleStyle": "plain",
+      "subtitleHighlight": "background",
+      "countdownStyle": "ring"
+    }
+  }
+}

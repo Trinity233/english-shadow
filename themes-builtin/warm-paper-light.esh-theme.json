@@ -1,0 +1,70 @@
+{
+  "format": "english-shadow-theme",
+  "schemaVersion": 1,
+  "themeId": "warm-paper-light",
+  "name": "暖纸浅色",
+  "description": "柔和暖纸配色，降低视觉疲劳",
+  "appearance": {
+    "mode": "light"
+  },
+  "designTokens": {
+    "colors": {
+      "appBackground": "#F7F4EE",
+      "panelBackground": "#FFFDF8",
+      "secondaryBackground": "#F0ECE3",
+      "primaryText": "#2B2A27",
+      "secondaryText": "#6E685F",
+      "borderColor": "#E2DCCD",
+      "accentColor": "#3F7F7A",
+      "successColor": "#2E8B57",
+      "warningColor": "#C98A16",
+      "errorColor": "#C0392B",
+      "waveformColors": {
+        "background": "#F0ECE3",
+        "backgroundTrack": "#5E6672",
+        "originalVoice": "#3F7F7A",
+        "recording": "#5B8C5A",
+        "playhead": "#C0563F",
+        "clipHighlight": "#3F7F7A29",
+        "gridLine": "#DFE3E8",
+        "selectedTrack": "#3F7F7A40"
+      }
+    },
+    "typography": {
+      "fontFamily": "system",
+      "fontSize": "medium",
+      "fontWeight": "regular",
+      "lineHeight": 1.5,
+      "letterSpacing": "normal"
+    },
+    "components": {
+      "buttonStyle": "outline",
+      "inputStyle": "outlined",
+      "menuStyle": "elevated",
+      "cardStyle": "outlined",
+      "borderRadius": "medium",
+      "shadowStyle": "subtle",
+      "panelStyle": "bordered"
+    },
+    "layout": {
+      "leftPanelWidth": 260,
+      "rightPanelWidth": 340,
+      "timelineHeight": 240,
+      "panelSpacing": 8,
+      "contentSpacing": 12
+    },
+    "regions": {
+      "videoPlayerStyle": "flat",
+      "timelineStyle": "workstation",
+      "audioTrackHeight": 56,
+      "waveformStyle": "filled",
+      "subtitleStyle": "plain",
+      "subtitleHighlight": "background",
+      "countdownStyle": "ring"
+    }
+  },
+  "optionalLayoutPreset": {
+    "preset": "wide-subtitle",
+    "note": "加宽字幕区，适合精读练习"
+  }
+}

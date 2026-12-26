@@ -1,0 +1,165 @@
+{
+  "format": "english-shadow-shortcuts",
+  "schemaVersion": 1,
+  "longPressThresholdMs": 300,
+  "notes": [
+    "所有快捷键绑定到 actionId，UI 与业务逻辑只识别动作，不识别按键。",
+    "scope=editor 的动作在文字输入组件聚焦时必须被屏蔽，避免与输入冲突。",
+    "修改后立即生效，无需重启；同一 scope 内按键冲突时阻止保存并提示。",
+    "鼠标点击音轨与 Ctrl+上下键必须调用同一套播放逻辑。"
+  ],
+  "actions": [
+    {
+      "actionId": "clip.mark",
+      "label": "设置学习片段起点/终点",
+      "scope": "player",
+      "defaultKeys": [
+        "C"
+      ],
+      "behavior": "第1次=起点；第2次=终点（必须大于起点）；第3次=重新开始新一轮选取。每一步均进入撤销历史。"
+    },
+    {
+      "actionId": "record.start",
+      "label": "开始准备倒计时并录音",
+      "scope": "player",
+      "defaultKeys": [
+        "V"
+      ],
+      "behavior": "已选片段时：5秒倒计时→同时启动视频播放与麦克风录音→到片段终点自动停止。录音中再按=提前停止；倒计时中再按=取消本次准备。每次生成新版本，不覆盖旧版本。"
+    },
+    {
+      "actionId": "separate.run",
+      "label": "打开音频处理（人声分离）面板",
+      "scope": "player",
+      "defaultKeys": [
+        "S"
+      ],
+      "behavior": "弹出紧凑的人声分离参数面板（起点、终点、模型、设备、精度与开始分离按钮）。"
+    },
+    {
+      "actionId": "player.togglePlay",
+      "label": "播放/暂停",
+      "scope": "player",
+      "defaultKeys": [
+        "Space"
+      ]
+    },
+    {
+      "actionId": "player.fullscreen",
+      "label": "真正全屏",
+      "scope": "player",
+      "defaultKeys": [
+        "F"
+      ],
+      "behavior": "调用桌面窗口全屏能力，而非仅放大播放器区域。"
+    },
+    {
+      "actionId": "player.exitFullscreen",
+      "label": "退出全屏",
+      "scope": "global",
+      "defaultKeys": [
+        "Escape"
+      ]
+    },
+    {
+      "actionId": "voiceGroup.delete",
+      "label": "删除当前选中的音轨",
+      "scope": "player",
+      "defaultKeys": [
+        "Delete"
+      ],
+      "behavior": "删除当前选中音轨（个人录音轨删对应版本；原始人声轨移除该轨；背景声音轨锁定保护不可删除）。非破坏性，支持 Ctrl+Z 撤销。"
+    },
+    {
+      "actionId": "edit.undo",
+      "label": "撤销",
+      "scope": "global",
+      "defaultKeys": [
+        "Ctrl+Z"
+      ],
+      "behavior": "覆盖片段起点/终点、边界调整、片段删除与恢复、素材组删除与恢复。"
+    },
+    {
+      "actionId": "edit.redo",
+      "label": "重做",
+      "scope": "global",
+      "defaultKeys": [
+        "Ctrl+Y"
+      ]
+    },
+    {
+      "actionId": "track.prev",
+      "label": "切换上一条人声音轨",
+      "scope": "player",
+      "defaultKeys": [
+        "Ctrl+ArrowUp"
+      ],
+      "behavior": "循环切换人声音轨（原声 ↔ 个人录音）；背景声不参与切换。"
+    },
+    {
+      "actionId": "track.next",
+      "label": "切换下一条人声音轨",
+      "scope": "player",
+      "defaultKeys": [
+        "Ctrl+ArrowDown"
+      ],
+      "behavior": "同上。"
+    },
+    {
+      "actionId": "export.open",
+      "label": "导出视频",
+      "scope": "global",
+      "defaultKeys": [
+        "Ctrl+M"
+      ]
+    },
+    {
+      "actionId": "seek.backward",
+      "label": "向后跳转 5 秒",
+      "scope": "player",
+      "defaultKeys": [
+        "ArrowLeft"
+      ],
+      "behavior": "短按触发。"
+    },
+    {
+      "actionId": "seek.forward",
+      "label": "向前跳转 5 秒",
+      "scope": "player",
+      "defaultKeys": [
+        "ArrowRight"
+      ],
+      "behavior": "短按触发。"
+    },
+    {
+      "actionId": "speed.backwardHold",
+      "label": "以 2 倍速向后播放",
+      "scope": "player",
+      "defaultKeys": [
+        "ArrowLeft"
+      ],
+      "longPress": true,
+      "behavior": "长按（阈值 300ms）期间生效，松开立即恢复原速。"
+    },
+    {
+      "actionId": "speed.forwardHold",
+      "label": "以 2 倍速向前播放",
+      "scope": "player",
+      "defaultKeys": [
+        "ArrowRight"
+      ],
+      "longPress": true,
+      "behavior": "同上。"
+    },
+    {
+      "actionId": "subtitle.save",
+      "label": "保存字幕编辑",
+      "scope": "global",
+      "defaultKeys": [
+        "Ctrl+S"
+      ],
+      "allowInEditable": true,
+      "behavior": "立即保存字幕编辑结果到 SRT/VTT/JSON（在字幕输入框内也可使用），其余快捷键在文字编辑时屏蔽。"
+    }
+  ]
+}
