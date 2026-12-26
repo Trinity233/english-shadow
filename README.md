@@ -9,6 +9,8 @@
 | 目标平台 | Windows 10 / 11 x64 |
 | 应用标识 | `com.englishshadow.app` |
 | 技术栈 | Tauri 2（Rust）+ React 19 + TypeScript + Zustand + Python AI sidecar + libmpv 0.42.0 |
+| 一句话描述 | 本地优先的英语影子跟读桌面软件，基于 Tauri 2 + React 19 + libmpv，支持逐词高亮字幕、人声分离、跟读录音与视频导出 |
+| 主题标签 | `english-learning` `shadowing` `language-learning` `esl` `desktop-app` `tauri` `rust` `react` `typescript` `libmpv` `ffmpeg` `whisper` `faster-whisper` `speech-separation` `subtitles` `audio-processing` `windows` `local-first` |
 | 源码许可 | MIT（详见 `LICENSE`；第三方组件与模型许可详见 `THIRD_PARTY_NOTICES.md` 与 `licenses/`） |
 
 版本标识在 `package.json`、`src-tauri/Cargo.toml`、`src-tauri/tauri.conf.json`、`scripts/build_installer.py`、`scripts/installer/EnglishShadow.nsi`、本文件及 `CHANGELOG.md` 中保持统一为 `1.1.1`。
